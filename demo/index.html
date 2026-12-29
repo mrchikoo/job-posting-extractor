@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jobex – job posting field extractor</title>
+<style>
+  :root { --bg:#fafaf8; --fg:#1d1d1b; --muted:#6b6b66; --card:#fff; --line:#e3e2dc; --accent:#1f5f8b;
+          --c-role:#fde68a; --c-hours:#bfdbfe; --c-lang:#bbf7d0; --c-salary:#fbcfe8; --c-deadline:#fed7aa;
+          --c-location:#ddd6fe; --c-remote:#a5f3fc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161615; --fg:#ecebe6; --muted:#9b9a93; --card:#1f1f1d; --line:#34332f; --accent:#7cb7e6;
+            --c-role:#7a5c05; --c-hours:#1e4a7a; --c-lang:#14633a; --c-salary:#7a2a58; --c-deadline:#7a3d0e;
+            --c-location:#473a8a; --c-remote:#0e5f6b; }
+  }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg) }
+  main { max-width:1100px; margin:0 auto; padding:24px 16px 64px }
+  h1 { font-size:22px; margin:0 0 4px } .sub { color:var(--muted); margin:0 0 20px }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px } @media (max-width:820px){ .grid{grid-template-columns:1fr} }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px }
+  textarea { width:100%; min-height:300px; resize:vertical; font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;
+             background:transparent; color:inherit; border:1px solid var(--line); border-radius:6px; padding:10px }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0 0 }
+  button { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:inherit; cursor:pointer }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent) } button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+  label { color:var(--muted); font-size:13px } input[type=text] { font:13px ui-monospace,monospace; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:transparent; color:inherit; min-width:210px }
+  #hl { white-space:pre-wrap; word-break:break-word; font:14px/1.7 ui-monospace,Menlo,Consolas,monospace; min-height:120px }
+  mark { color:inherit; border-radius:3px; padding:1px 2px; box-shadow:0 0 0 1px rgba(0,0,0,.08) inset }
+  table { width:100%; border-collapse:collapse; font-size:14px } th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em }
+  .chip { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px }
+  .bar { display:inline-block; height:6px; width:60px; background:var(--line); border-radius:3px; vertical-align:middle; margin-right:6px; overflow:hidden }
+  .bar i { display:block; height:100%; background:var(--accent) } .null { color:var(--muted) }
+  #status { color:var(--muted); font-size:13px; margin-top:8px } .warn { color:#b45309 }
+  .note { font-size:12.5px; color:var(--muted); margin-top:14px }
+</style>
+</head>
+<body>
+<main>
+  <h1>jobex – job posting field extractor</h1>
+  <p class="sub">Paste a German or English job posting. Rules + NER (+ optional LLM fallback) extract role type, hours, languages, salary, deadline, location and remote policy – each with confidence, source and the evidence span.</p>
+  <div class="grid">
+    <section class="card">
+      <textarea id="text" aria-label="Job posting text" spellcheck="false"></textarea>
+      <div class="row">
+        <button class="primary" id="go">Extract</button>
+        <button id="ex-de">Example (DE)</button><button id="ex-en">Example (EN)</button>
+        <label><input type="checkbox" id="llm" checked> allow LLM fallback (if server has a key)</label>
+      </div>
+      <div class="row"><label for="api">API base URL</label><input type="text" id="api" placeholder="same origin"></div>
+      <div id="status" role="status"></div>
+      <p class="note">Synthetic examples only. Don't paste confidential text: if the server has an LLM key configured, ambiguous fields are sent to the LLM provider.</p>
+    </section>
+    <section class="card">
+      <div id="hl" aria-label="Highlighted evidence"><span class="null">Highlighted evidence appears here.</span></div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:16px">
+    <table><thead><tr><th>Field</th><th>Value</th><th>Confidence</th><th>Source</th><th>Evidence</th></tr></thead><tbody id="rows"></tbody></table>
+    <div id="meta" class="note"></div>
+  </section>
+</main>
+<script>
+const FIELDS = [["role_type","role","Role type"],["hours_per_week","hours","Hours / week"],["languages","lang","Languages"],
+  ["salary","salary","Salary"],["deadline","deadline","Deadline"],["location","location","Location"],["remote_policy","remote","Remote policy"]];
+const EX = {
+de: `Werkstudent (m/w/d) Machine Learning – München
+
+Die Beispiel Analytics GmbH (fiktiv) sucht Unterstützung im ML-Team. Du arbeitest 20 Std./Woche und erhältst 15,50 € pro Stunde. Zwei Tage pro Woche kannst du im Homeoffice arbeiten.
+Du bringst mit: Deutsch (C1), Englisch (B2) und erste Erfahrung mit PyTorch. Spanisch ist ein Plus.
+Die Stelle ist befristet bis zum 31.03.2027. Bewerbungsfrist: 15.01.2027`,
+en: `Working Student (f/m/d) NLP – Berlin
+
+You will work up to 20 hours per week at €14 per hour in our hybrid setup (2 days remote). We just raised a €25M Series B and are growing from 50 to 120 people.
+Requirements: English (C1); German is a plus. Apply by 15 December 2026.`};
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("api").value = localStorage.getItem("jobex_api") || "";
+$("ex-de").onclick = () => { $("text").value = EX.de; run(); };
+$("ex-en").onclick = () => { $("text").value = EX.en; run(); };
+$("go").onclick = run;
+
+function fmt(name, v) {
+  if (v === null || v === undefined) return '<span class="null">—</span>';
+  if (name === "hours_per_week") return v.min === v.max ? `${v.min} h` : `${v.min}–${v.max} h`;
+  if (name === "salary") { const a = v.min === v.max ? v.min : `${v.min}–${v.max}`;
+    return `${a} EUR${v.period ? " / " + v.period : ""}${v.period_inferred ? " (period guessed)" : ""}`; }
+  if (name === "languages") return v.map(l => esc(l.language) + (l.cefr ? " " + l.cefr : l.level_text ? " (" + esc(l.level_text) + ")" : "") + (l.requirement === "preferred" ? " <i>(preferred)</i>" : "")).join("<br>");
+  return esc(String(v));
+}
+async function run() {
+  const text = $("text").value; if (!text.trim()) return;
+  const base = $("api").value.trim().replace(/\/$/, ""); localStorage.setItem("jobex_api", base);
+  $("status").textContent = "Extracting…"; $("status").className = "";
+  let res;
+  try {
+    const r = await fetch(base + "/extract", { method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ text, use_llm: $("llm").checked, today: new Date().toISOString().slice(0,10) }) });
+    if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0,200));
+    res = await r.json();
+  } catch (e) { $("status").textContent = "Request failed: " + e.message + " (is the API running / CORS / base URL?)"; $("status").className = "warn"; return; }
+  $("status").textContent = "";
+  // offsets are Unicode code points (Python); JS strings are UTF-16 -> index by code point
+  const cps = Array.from(text); const spans = [];
+  for (const [f, cls] of FIELDS) for (const e of (res[f].evidence || [])) spans.push({s:e.start, e:e.end, cls});
+  spans.sort((a,b) => a.s - b.s || b.e - a.e);
+  let html = "", pos = 0;
+  for (const sp of spans) { if (sp.s < pos || sp.e > cps.length) continue;
+    html += esc(cps.slice(pos, sp.s).join("")) + `<mark style="background:var(--c-${sp.cls})">` + esc(cps.slice(sp.s, sp.e).join("")) + "</mark>"; pos = sp.e; }
+  $("hl").innerHTML = html + esc(cps.slice(pos).join(""));
+  $("rows").innerHTML = FIELDS.map(([f, cls, label]) => { const x = res[f];
+    return `<tr><td><span class="chip" style="background:var(--c-${cls})"></span>${label}</td><td>${fmt(f, x.value)}</td>
+      <td><span class="bar"><i style="width:${Math.round(x.confidence*100)}%"></i></span>${x.confidence.toFixed(2)}</td>
+      <td>${x.source ?? '<span class="null">—</span>'}</td><td>${(x.evidence||[]).map(e => "“" + esc(e.text.slice(0,70)) + "”").join(" ") || '<span class="null">—</span>'}</td></tr>`; }).join("");
+  const m = res.meta;
+  $("meta").innerHTML = `pipeline: <b>${m.pipeline}</b> · NER ${m.ner_available ? "on" : "off"} · LLM ${m.llm_available ? (m.llm_used ? "used" : "available, not needed") : "not configured (missing fields stay null)"}`
+    + (m.warnings.length ? '<br><span class="warn">' + m.warnings.map(esc).join("<br>") + "</span>" : "");
+}
+$("text").value = EX.de;
+</script>
+</body>
+</html>

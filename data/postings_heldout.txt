@@ -1,0 +1,134 @@
+# SYNTHETIC HELD-OUT SET. Hand-written (with an AI assistant) AFTER rules.py / ner.py / pipeline.py were
+# frozen (git commit 592f91f), in a deliberately messier style. The rules were NOT tuned on these.
+# Format and gold keys as in postings_de.txt. Eval reference date: 2026-11-15.
+
+### de-h01 | heldout | werkstudent,gender-star,wording
+{"role_type":"werkstudent","hours":[12,12],"salary":[15.5,15.5,"hour"],"deadline":"2027-01-31","languages":[["German","C1"],["English",null]],"location":["Berlin"],"remote_policy":"hybrid"}
+Werkstudent*in Vertrieb Innendienst (w/m/d)
+Berlin
+
+Deine Aufgaben: Angebote erstellen, CRM pflegen.
+Rahmen: Wöchentliche Arbeitszeit von 12 Stunden, Stundenlohn: 15,50 EUR. Mobiles Arbeiten ist teilweise möglich.
+Was du mitbringst: Deutsch (mindestens C1), Englisch gut.
+Bewerbungen sind bis zum 31. Januar 2027 möglich.
+
+### de-h02 | heldout | praktikum,deadline-wording
+{"role_type":"praktikum","hours":[30,30],"salary":[450,450,"month"],"deadline":"2026-12-15","languages":[["German","B2"],["English","B2"]],"location":["Hannover"]}
+Praktikant*in Content Marketing (m/w/d) – 6 Monate
+
+Wir sind eine Agentur in Hannover mit 25 Leuten. Du bekommst 450 € im Monat sowie ein Deutschlandticket. Du arbeitest 30 Stunden/Woche (4 Tage) bei uns im Büro. Gute Deutsch- und Englischkenntnisse (mind. B2) erwartet. Schick uns deine Unterlagen bitte bis 15.12.2026.
+
+### de-h03 | heldout | teilzeit,tarif,inferred-period
+{"role_type":"teilzeit","hours":[25,25],"salary":[2350,2350,"month"],"deadline":"2027-01-20","languages":[["German",null]],"location":["Magdeburg"],"remote_policy":"hybrid"}
+Teamassistenz (m/w/d) Teilzeit
+Standort: Magdeburg
+Teilzeit mit 25 Stunden wöchentlich, Bezahlung nach Tarifvertrag (E5), ca. 2.350 € brutto. Homeoffice: 1 Tag pro Woche. Muttersprachliche Deutschkenntnisse. Bewerbungsfrist: 20.01.2027
+
+### de-h04 | heldout | vollzeit,ausbildung-as-requirement
+{"role_type":"vollzeit","hours":[40,40],"salary":[38000,42000,"year"],"languages":[["English","B1"]],"location":["Offenbach"]}
+Bürokaufmann (m/w/d) in Vollzeit
+Für unsere Zentrale in Offenbach am Main suchen wir ab sofort Verstärkung. Du hast eine abgeschlossene Ausbildung als Bürokaufmann oder vergleichbar. 40 Std./Woche, 38.000 – 42.000 € brutto/Jahr. Englisch auf B1-Niveau wäre schön.
+
+### de-h05 | heldout | minijob,hours-in-der-woche
+{"role_type":"minijob","hours":[8,10],"salary":[14,14,"hour"],"languages":[["German","A2"]],"location":["Wuppertal"]}
+Minijob: Reinigungskraft (m/w/d) in Wuppertal
+Wir suchen ab 01.12. eine zuverlässige Reinigungskraft für 8–10 Stunden in der Woche. Bezahlung: 14 Euro pro Stunde. Deutschkenntnisse (A2) reichen. Keine Vorkenntnisse nötig.
+
+### de-h06 | heldout | dual-studium,bullet-line
+{"role_type":"dual_studium","salary":[1200,1450,"month"],"deadline":"2026-12-31","languages":[["German","B2"]],"location":["Bielefeld"]}
+Duales Studium Informatik (B.Sc.) 2027 | Bielefeld
+Start: 01.09.2027 · Vergütung: 1.200 € (1. Studienjahr) bis 1.450 € (3. Studienjahr) pro Monat · Online-Bewerbung bis 31.12.2026 · Du brauchst Abitur und B2 in Deutsch.
+
+### de-h07 | heldout | salary-und-range,no-type
+{"salary":[70000,90000,"year"],"languages":[["English",null]],"location":["Berlin"],"remote_policy":"hybrid"}
+Senior Backend Engineer (m/w/d) – Remote / Berlin
+Wir bieten ein Jahresgehalt zwischen 70.000 und 90.000 €, flexible Arbeitszeiten und die Möglichkeit, bis zu 3 Tage pro Woche remote zu arbeiten. Wir sprechen im Team Englisch; Deutsch ist nicht notwendig.
+
+### de-h08 | heldout | werkstudent,bare-city,deadline-no-year
+{"role_type":"werkstudent","hours":[16,20],"salary":[16.5,16.5,"hour"],"deadline":"2026-11-30","languages":[["German","C1"]],"location":["München"]}
+Werkstudent (m/w/d) Bauingenieurwesen
+Bauplan Süd GmbH · München
+
+Umfang: 16–20 h/Woche. Wir zahlen 16,50 €/h. Du solltest sicher Deutsch sprechen (C1). Bitte bewirb dich bis spätestens 30. November.
+
+### de-h09 | heldout | praktikum,remote,preferred-langs
+{"role_type":"praktikum","hours":[25,25],"salary":[600,600,"month"],"languages":[["English",null],["French",null]],"location":["Paderborn"],"remote_policy":"remote"}
+Praktikum Softwaretest – Paderborn
+
+Pflichtpraktikum möglich, Dauer min. 3 Monate. Vergütung: 600 € monatlich bei 25 Stunden/Woche. Gute Englischkenntnisse sind von Vorteil, Französisch ist ein Plus. Das Praktikum kann auch komplett remote stattfinden.
+
+### de-h10 | heldout | vollzeit,salary-plus-commission
+{"role_type":"vollzeit","hours":[39.5,39.5],"salary":[3200,3200,"month"],"languages":[["German",null],["English",null]],"location":["Regensburg"]}
+Vertriebsmitarbeiter im Außendienst (m/w/d)
+Ort: Regensburg / Umland. Festanstellung in Vollzeit, 39,5 Stunden pro Woche. Fixgehalt 3.200 € + Provision. Führerschein Klasse B. Fließende Deutsch- und gute Englischkenntnisse. Firmenwagen auch zur privaten Nutzung.
+
+### de-h11 | heldout | ausbildung,slash-salaries
+{"role_type":"ausbildung","salary":[1168,1410,"month"],"deadline":"2026-11-30","location":["Ingolstadt"]}
+Ausbildung zum/zur Mechatroniker/in (m/w/d) 2027 – Ingolstadt
+Ausbildungsvergütung: 1.168 € / 1.222 € / 1.325 € / 1.410 € je nach Ausbildungsjahr. Bewerbungsschluss: 30.11.2026
+
+### de-h12 | heldout | almost-empty
+{"location":["Lüneburg"]}
+Allrounder (m/w/d) für unseren Familienbetrieb
+Bäckerei Sonnenschein in Lüneburg sucht Unterstützung. Meld dich einfach telefonisch.
+
+### en-h01 | heldout | fulltime-body,hybrid,rolling
+{"role_type":"vollzeit","salary":[75000,95000,"year"],"languages":[["English",null],["German",null]],"location":["Berlin"],"remote_policy":"hybrid"}
+Senior Backend Engineer (Python) — Berlin, hybrid
+We're a 60-person company based in Berlin. Compensation: €75,000 – €95,000 base, 28 days vacation, 2 days per week in the office. Our working language is English, German is a plus. Permanent, full-time. Apply via our careers page, we review applications on a rolling basis.
+
+### en-h02 | heldout | working-student,term-vs-break
+{"role_type":"werkstudent","hours":[18,20],"salary":[15.5,15.5,"hour"],"deadline":"2027-01-10","languages":[["English","B2"],["German","A2"]],"location":["Karlsruhe"]}
+Working Student – Data Engineering (m/f/d)
+Location: Karlsruhe.
+You'll work 18–20 hours per week during term time and up to 35 hours in semester breaks. €15.50/hr. Minimum B2 English; basic German (A2) helpful. Please apply by 10 January 2027.
+
+### en-h03 | heldout | intern,slash-date,bare-city
+{"role_type":"praktikum","salary":[1100,1100,"month"],"deadline":"2026-12-14","languages":[["German",null]],"location":["Hamburg"]}
+Intern, Product Marketing (6 months)
+Hamburg. Paid internship (€1,100 per month) for students enrolled at a German university. Full-time, 5 days. German fluency required. Closing date for applications: 14/12/2026.
+
+### en-h04 | heldout | parttime,hours-a-week,onsite-only
+{"role_type":"teilzeit","hours":[24,24],"salary":[16,18,"hour"],"languages":[["German","C1"],["English",null]],"location":["München"],"remote_policy":"onsite"}
+Part-Time Receptionist (m/f/d), Munich
+
+We are looking for a friendly receptionist for 24 hours a week (Mon–Wed). Pay: €16–18 per hour depending on experience. Must speak fluent German (C1) and English. On-site only.
+
+### en-h05 | heldout | thesis,german-not-needed
+{"role_type":"abschlussarbeit","salary":[700,700,"month"],"languages":[["English",null]],"location":["Stuttgart"]}
+Master Thesis Student (m/f/d) – Computer Vision for Robotics
+Stuttgart | 6 months | stipend 700 EUR/month. Strong Python skills. Fluent English is required, German is not needed.
+
+### en-h06 | heldout | freelance,day-rate,remote-within-eu
+{"role_type":"freelance","salary":[600,750,"day"],"languages":[["English",null]],"remote_policy":"remote"}
+Freelance DevOps Consultant
+Daily rate: €600–750. Remote within the EU. Start ASAP, 3 months with extension option. Fluent English. German is not required.
+
+### en-h07 | heldout | apprentice,multi-salary,apply-until
+{"role_type":"ausbildung","hours":[38,38],"salary":[1050,1200,"month"],"deadline":"2027-01-31","languages":[["German","B2"]],"location":["Dortmund"]}
+Apprentice – Industrial Clerk (m/f/d) 2027, Dortmund
+Training salary: year 1 €1,050, year 2 €1,100, year 3 €1,200. 38 hours per week. German language skills at B2 or above. Apply until 31.01.2027.
+
+### en-h08 | heldout | fulltime,native-or-c2,ordinal-date
+{"role_type":"vollzeit","hours":[37.5,37.5],"salary":[52000,60000,"year"],"deadline":"2026-12-15","languages":[["German","C2"],["English","C1"]],"location":["Köln","Cologne"],"remote_policy":"hybrid"}
+Customer Success Manager – DACH
+This is a full-time role (37.5 hours/week). Salary range €52,000 to €60,000 DOE. Hybrid: 3 days in our Cologne office. Language requirements: German (native or C2) and English (C1). Applications close 15th December.
+
+### en-h09 | heldout | no-type,b1-plus,based-adjective
+{"salary":[3800,3800,"month"],"hours":[40,40],"languages":[["English","C1"],["German","B1"]],"location":["Bonn"],"remote_policy":"hybrid"}
+Junior Data Analyst
+Bonn-based fintech. Contract: permanent, 40h/week. Monthly gross salary: 3,800 EUR. Work from home up to 2 days weekly. We expect English at C1; German level B1+.
+
+### en-h10 | heldout | working-student,hourly-pay-parenthesis
+{"role_type":"werkstudent","hours":[10,10],"salary":[13.2,13.2,"hour"],"deadline":"2026-12-05"}
+Working Student, Library Services
+The university library seeks a student assistant. 10 hrs per week, hourly pay following TV-Stud (€13.20). Contract until 30 September 2027. Applications are accepted until 5 December 2026.
+
+### en-h11 | heldout | funding-trap,languages-plus
+{"role_type":"vollzeit","salary":[48000,48000,"year"],"languages":[["German",null],["English",null],["French",null],["Spanish",null]],"location":["Frankfurt"]}
+Sales Development Representative (SDR)
+Our Series C (€80M) platform is used by 3,000 customers. Join our Frankfurt team! Base salary €48,000 + €12,000 variable. Full-time. Fluency in German and English required; French or Spanish a plus.
+
+### en-h12 | heldout | almost-empty
+{"location":["Leipzig"]}
+We're hiring! If you love coffee and people, drop by our café in Leipzig and say hi. No CV needed.

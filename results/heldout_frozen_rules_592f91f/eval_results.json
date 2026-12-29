@@ -1,0 +1,452 @@
+{
+  "all": {
+    "rules": {
+      "role_type": {
+        "support": 84,
+        "tp": 84,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "hours_per_week": {
+        "support": 63,
+        "tp": 62,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9841,
+        "f1": 0.992
+      },
+      "salary": {
+        "support": 77,
+        "tp": 75,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.974,
+        "recall": 0.974,
+        "f1": 0.974
+      },
+      "deadline": {
+        "support": 45,
+        "tp": 42,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9333,
+        "f1": 0.9655
+      },
+      "location": {
+        "support": 83,
+        "tp": 47,
+        "fp": 0,
+        "fn": 36,
+        "precision": 1.0,
+        "recall": 0.5663,
+        "f1": 0.7231
+      },
+      "remote_policy": {
+        "support": 45,
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "languages (name)": {
+        "support": 118,
+        "tp": 117,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9915,
+        "f1": 0.9957
+      },
+      "languages (name+CEFR)": {
+        "support": 118,
+        "tp": 117,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9915,
+        "f1": 0.9957
+      }
+    },
+    "hybrid (rules+NER)": {
+      "role_type": {
+        "support": 84,
+        "tp": 84,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "hours_per_week": {
+        "support": 63,
+        "tp": 62,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9841,
+        "f1": 0.992
+      },
+      "salary": {
+        "support": 77,
+        "tp": 75,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.974,
+        "recall": 0.974,
+        "f1": 0.974
+      },
+      "deadline": {
+        "support": 45,
+        "tp": 42,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9333,
+        "f1": 0.9655
+      },
+      "location": {
+        "support": 83,
+        "tp": 61,
+        "fp": 1,
+        "fn": 22,
+        "precision": 0.9839,
+        "recall": 0.7349,
+        "f1": 0.8414
+      },
+      "remote_policy": {
+        "support": 45,
+        "tp": 45,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "languages (name)": {
+        "support": 118,
+        "tp": 117,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9915,
+        "f1": 0.9957
+      },
+      "languages (name+CEFR)": {
+        "support": 118,
+        "tp": 117,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9915,
+        "f1": 0.9957
+      }
+    }
+  },
+  "dev": {
+    "rules": {
+      "role_type": {
+        "support": 64,
+        "tp": 64,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "hours_per_week": {
+        "support": 49,
+        "tp": 49,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "salary": {
+        "support": 55,
+        "tp": 55,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "deadline": {
+        "support": 34,
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "location": {
+        "support": 61,
+        "tp": 39,
+        "fp": 0,
+        "fn": 22,
+        "precision": 1.0,
+        "recall": 0.6393,
+        "f1": 0.78
+      },
+      "remote_policy": {
+        "support": 36,
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "languages (name)": {
+        "support": 86,
+        "tp": 86,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "languages (name+CEFR)": {
+        "support": 86,
+        "tp": 86,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "hybrid (rules+NER)": {
+      "role_type": {
+        "support": 64,
+        "tp": 64,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "hours_per_week": {
+        "support": 49,
+        "tp": 49,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "salary": {
+        "support": 55,
+        "tp": 55,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "deadline": {
+        "support": 34,
+        "tp": 34,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "location": {
+        "support": 61,
+        "tp": 48,
+        "fp": 0,
+        "fn": 13,
+        "precision": 1.0,
+        "recall": 0.7869,
+        "f1": 0.8807
+      },
+      "remote_policy": {
+        "support": 36,
+        "tp": 36,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "languages (name)": {
+        "support": 86,
+        "tp": 86,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "languages (name+CEFR)": {
+        "support": 86,
+        "tp": 86,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "heldout": {
+    "rules": {
+      "role_type": {
+        "support": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "hours_per_week": {
+        "support": 14,
+        "tp": 13,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963
+      },
+      "salary": {
+        "support": 22,
+        "tp": 20,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.9091,
+        "recall": 0.9091,
+        "f1": 0.9091
+      },
+      "deadline": {
+        "support": 11,
+        "tp": 8,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.7273,
+        "f1": 0.8421
+      },
+      "location": {
+        "support": 22,
+        "tp": 8,
+        "fp": 0,
+        "fn": 14,
+        "precision": 1.0,
+        "recall": 0.3636,
+        "f1": 0.5333
+      },
+      "remote_policy": {
+        "support": 9,
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "languages (name)": {
+        "support": 32,
+        "tp": 31,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9841
+      },
+      "languages (name+CEFR)": {
+        "support": 32,
+        "tp": 31,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9841
+      }
+    },
+    "hybrid (rules+NER)": {
+      "role_type": {
+        "support": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "hours_per_week": {
+        "support": 14,
+        "tp": 13,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9286,
+        "f1": 0.963
+      },
+      "salary": {
+        "support": 22,
+        "tp": 20,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.9091,
+        "recall": 0.9091,
+        "f1": 0.9091
+      },
+      "deadline": {
+        "support": 11,
+        "tp": 8,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.7273,
+        "f1": 0.8421
+      },
+      "location": {
+        "support": 22,
+        "tp": 13,
+        "fp": 1,
+        "fn": 9,
+        "precision": 0.9286,
+        "recall": 0.5909,
+        "f1": 0.7222
+      },
+      "remote_policy": {
+        "support": 9,
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "languages (name)": {
+        "support": 32,
+        "tp": 31,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9841
+      },
+      "languages (name+CEFR)": {
+        "support": 32,
+        "tp": 31,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9841
+      }
+    }
+  }
+}

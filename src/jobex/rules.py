@@ -124,7 +124,7 @@ _UNIT = r"(?:Stunden|Std\.?|h|hrs?\.?|hours?)"
 _HOURS_PATTERNS = [
     (0.93, re.compile(rf"{_HRANGE}\s*{_UNIT}\s*(?:/\s*|\s+(?:pro|je|per|a|in\s+der|die)\s+)(?:Woche|Wo\b\.?|week|wk\b\.?)", I)),
     (0.93, re.compile(rf"{_HRANGE}\s*(?:Wochenstunden|Stunden\s+(?:wöchentlich|pro\s+Woche)|hours\s+weekly)", I)),
-    (0.88, re.compile(rf"(?:Wochenarbeitszeit|wöchentliche\s+Arbeitszeit|Arbeitszeit|Working\s+hours|Hours)\s*:?\s*"
+    (0.88, re.compile(rf"(?:Wochenarbeitszeit|wöchentliche\s+Arbeitszeit|Arbeitszeit|Working\s+hours|Hours)\s*(?::|von|of|is|beträgt)?\s*"
                       rf"(?:ca\.?|etwa|ungefähr|bis\s+zu|max\.?|ab)?\s*{_HRANGE}\s*{_UNIT}", I)),
     (0.9, re.compile(rf"(?P<a>{_H})(?P<b>)\s*-?\s*(?:Stunden|Std)-?\s*Woche", I)),
     (0.85, re.compile(rf"(?:Vollzeit|Full[- ]?time)\s*\(\s*{_HRANGE}\s*{_UNIT}\s*\)", I)),
@@ -161,7 +161,7 @@ def extract_hours(text: str) -> FieldResult:
 _CUR = r"(?:€|EUR\b|Euro\b)"
 _NUM = r"\d{1,3}(?:[.,’']\d{3})+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?"
 _AMT = re.compile(
-    rf"(?P<c1>{_CUR}\s?)?(?P<a1>{_NUM})(?P<k1>\s?k\b)?(?P<c2>\s?{_CUR})?"
+    rf"(?P<c1>{_CUR}\s?)?(?P<a1>{_NUM})(?P<k1>\s?k\b)?(?P<c2>\s?{_CUR}(?!\d))?"
     rf"(?:\s*(?P<sep>[-–—]|bis|to|und|and)\s*(?P<c3>{_CUR}\s?)?(?P<a2>{_NUM})(?P<k2>\s?k\b)?(?P<c4>\s?{_CUR})?)?", I)
 _BIG = re.compile(r"\s?(?:M\b|Mio|Mrd|Mill|million|billion|bn\b)", I)
 _FUNDING_CTX = re.compile(r"finanzierung|funding|raised|series\s+[a-d]|umsatz|revenue|investition|investment|"
@@ -178,7 +178,7 @@ _PERIODS = [
     ("year", re.compile(r"p\.\s?a\b|jährlich|(?:/|\bpro\b|\bper\b|\bim\b|\bje\b)\s*(?:Jahr\b|year|annum)|jahresgehalt|jahresbrutto|"
                         r"jahresgrundgehalt|\bannual\w*|\bper\s+annum\b|jahresverdienst", I)),
 ]
-_MERGE_NOISE = re.compile(r"\b(?:brutto|netto|gross|im|pro|monat\w*|jahr\w*|year|month\w*|lehrjahr|ausbildungsjahr|"
+_MERGE_NOISE = re.compile(r"\b(?:brutto|netto|gross|im|pro|monat\w*|jahr\w*|year|month\w*|lehrjahr|\w*jahr|ausbildungsjahr|"
                           r"ausbildungsvergütung|jeweils|bis|zu|to|und|and|oder|or|bzw)\b|[\d.():,;/\-–]", I)
 
 
@@ -207,22 +207,24 @@ _LABEL_PERIODS = [
 ]
 
 
-def _period_near(text: str, start: int, end: int) -> Optional[str]:
+def _period_near(text: str, start: int, end: int) -> tuple[Optional[str], int]:
+    """(period, evidence_end): evidence_end grows to cover a period phrase that follows the amount."""
     after = text[end:end + 34]
     cut = re.search(r"\.\s+[A-ZÄÖÜ]|\n", after)
     if cut:
         after = after[:cut.start()]
     for name, rx in _PERIODS:
-        if rx.search(after):
-            return name
+        m = rx.search(after)
+        if m:
+            return name, end + m.end()
     before = text[max(0, start - 26):start]
     cut = list(re.finditer(r"\.\s+|\n", before))
     if cut:
         before = before[cut[-1].end():]
     for name, rx in _LABEL_PERIODS:  # before the amount only explicit labels count ("Stundenlohn: 13 €")
         if rx.search(before):
-            return name
-    return None
+            return name, end
+    return None, end
 
 
 def extract_salary(text: str) -> FieldResult:
@@ -258,7 +260,7 @@ def extract_salary(text: str) -> FieldResult:
     best = None
     for g in groups:
         s, e = g[0]["s"], g[-1]["e"]
-        period = _period_near(text, s, e)
+        period, ev_end = _period_near(text, s, e)
         ctx = text[max(0, s - 80):e + 80]
         cue = bool(_PAY_CUE.search(ctx))
         if not period and not cue:
@@ -268,7 +270,7 @@ def extract_salary(text: str) -> FieldResult:
         if not period:
             period, inferred = ("hour" if hi <= 100 else "month" if hi < 10000 else "year"), True
         conf = 0.92 if (cue and not inferred) else 0.85 if not inferred else 0.66 if cue else 0.45
-        cand = (conf, -s, lo, hi, period, inferred, s, e)
+        cand = (conf, -s, lo, hi, period, inferred, s, ev_end)
         if best is None or cand[:2] > best[:2]:
             best = cand
     if not best:
@@ -299,7 +301,7 @@ _STRONG_CUE = re.compile(
     r"bewerbungsfrist|bewerbungsschluss|einsendeschluss|anmeldeschluss|application\s+deadline|deadline|closing\s+date|"
     r"apply\s+(?:by|before|until|no\s+later)|applications?\s+(?:close|are\s+due|due|must|by|until|before)|bewerb\w*[^.\n]{0,30}\bbis\b|"
     r"no\s+later\s+than|bis\s+spätestens|closes?\s+on|submit\w*[^.\n]{0,40}\bby\b|frist\b|"
-    r"einreichen\s+bis|melde\s+dich\s+bis|bewirb\w*\s+dich\s+bis|send\s+(?:your\s+)?application\w*\s+by", I)
+    r"einreichen\s+bis|(?:unterlagen|lebenslauf|cv)[^.\n]{0,40}\bbis\b|applications?\s+(?:are\s+)?(?:accepted|received|welcome)\s+(?:until|by|before)|melde\s+dich\s+bis|bewirb\w*\s+dich\s+bis|send\s+(?:your\s+)?application\w*\s+by", I)
 _NEG_CUE = re.compile(r"befristet|laufzeit|vertragsende|startdatum|start\s*date|beginn|\bstart\w*|\bab\b|\bseit\b|"
                       r"\buntil\b|runs|\bfrom\b|beginnt|ends?\s+(?:on|in)|enddatum|ende\b", I)
 
@@ -340,7 +342,8 @@ def extract_deadline(text: str, today: Optional[date] = None) -> FieldResult:
         strong = list(_STRONG_CUE.finditer(window))
         if not strong:
             continue
-        neg = list(_NEG_CUE.finditer(window))
+        neg = [n for n in _NEG_CUE.finditer(window)
+               if not any(st.start() <= n.start() < st.end() for st in strong)]  # "apply until" is a cue, not a contract end
         # a negative cue (contract end, start date…) closer to the date than the application cue wins
         if neg and neg[-1].start() > strong[-1].start() and not re.search(r"bewerb|apply|deadline|frist", window[neg[-1].start():], I):
             continue
@@ -378,7 +381,7 @@ _LANG_CUE = re.compile(
     r"voraussetzung|required|mandatory|pflicht|vorteil|\bplus\b|welcome|optional|nice\s+to\s+have|erwünscht|wünschenswert|"
     r"zwingend|mindestens|mind\.|at\s+least|minimum|\bgut\w*|\bgood\b|excellent|strong|basic|grundkenntnis|needed|"
     r"beherrsch|\bsehr\b|vorausgesetzt|besser|higher|bevorzugt|preferred|ideal", I)
-_NEG_AFTER = re.compile(r"^[^.;\n]{0,30}?(?:nicht\s+(?:erforderlich|nötig|notwendig|zwingend|vorausgesetzt|verlangt)|"
+_NEG_AFTER = re.compile(r"^[^.;,\n]{0,30}?(?:nicht\s+(?:erforderlich|nötig|notwendig|zwingend|vorausgesetzt|verlangt)|"
                         r"not\s+(?:required|needed|necessary|mandatory)|ist\s+kein\w*\s+(?:muss|must))", I)
 _NEG_BEFORE = re.compile(r"(?:\bkeine?\b|\bno\b|\bohne\b|\bwithout\b)\s+(?:\w+\s+)?$", I)
 _PREFERRED = re.compile(r"vorteil|\bplus\b|welcome|nice\s+to\s+have|optional|erwünscht|wünschenswert|gern\b|ideal|"
@@ -457,8 +460,9 @@ def _languages_in_line(text, line, off, found, order):
         if _NEG_BEFORE.search(line[max(0, s - 14):s]) or _NEG_AFTER.match(line[e:e + 70]):
             continue
         tail = line[e:e + 60]
-        tail = re.split(r"[.;]\s", tail)[0]
-        ctx = line[max(0, s - 30):e] + tail
+        tail = re.split(r"[.;,]\s", tail)[0]
+        head = re.split(r"[.;,]\s", line[max(0, s - 30):s])[-1]
+        ctx = head + line[s:e] + tail
         level_text = next((lt for rx, lt in _LEVEL_TEXT if rx.search(ctx)), None)
         req = "preferred" if _PREFERRED.search(ctx) else "required" if _REQUIRED.search(ctx) else None
         ev_end = e

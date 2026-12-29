@@ -47,6 +47,10 @@ class NerLocation:
             if ent.label_ != "LOC":
                 continue
             raw = ent.text.strip()
+            lead = re.match(r"[A-ZÄÖÜ][\wäöüß-]*(?:\s+[A-ZÄÖÜ][\wäöüß-]*)*", raw)
+            if lead is None:
+                continue
+            raw = lead.group(0) if ":" not in raw else raw
             if ":" in raw:
                 raw = raw.split(":")[-1].strip()
             if raw.isupper() or any(w in _LANG_WORDS for w in raw.lower().split()):

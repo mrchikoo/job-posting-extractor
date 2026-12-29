@@ -142,7 +142,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="jobex-eval", description=__doc__.split("\n")[0])
     ap.add_argument("--data", default=str(DATA_DIR))
     ap.add_argument("--with-llm", action="store_true", help="also evaluate rules+NER+LLM (needs ANTHROPIC_API_KEY)")
-    ap.add_argument("--errors", metavar="SPLIT", help="print per-document errors for a split (dev|test|all)")
+    ap.add_argument("--errors", metavar="SPLIT", help="print per-document errors for a split (dev|heldout|all)")
     ap.add_argument("--out", default=None, help="write markdown + json results to this directory")
     a = ap.parse_args(argv)
 
@@ -156,13 +156,13 @@ def main(argv: Optional[list[str]] = None) -> int:
         else:
             skipped = "hybrid+LLM NOT RUN: ANTHROPIC_API_KEY is not set."
     preds = {c: predict(e, docs) for c, e in cfgs.items()}
-    splits = {"all": docs, "dev": [d for d in docs if d["split"] == "dev"], "test": [d for d in docs if d["split"] == "test"]}
+    splits = {"all": docs, "dev": [d for d in docs if d["split"] == "dev"], "heldout": [d for d in docs if d["split"] == "heldout"]}
     results, n = {}, {}
     for s, sd in splits.items():
         idx = [i for i, d in enumerate(docs) if d in sd]
         results[s] = {c: score(sd, [preds[c][i] for i in idx]) for c in cfgs}
         n[s] = len(sd)
-    md = render({k: results[k] for k in ("test", "dev", "all")}, n)
+    md = render({k: results[k] for k in ("heldout", "dev", "all")}, n)
     n_lang = {l: sum(d["lang"] == l for d in docs) for l in ("de", "en")}
     header = (f"Eval set: {len(docs)} synthetic postings ({n_lang['de']} de, {n_lang['en']} en); reference date {EVAL_TODAY}. "
               f"NER available: {cfgs['hybrid (rules+NER)'].ner.available}.")

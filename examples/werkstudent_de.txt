@@ -1,0 +1,5 @@
+Werkstudent (m/w/d) Machine Learning – München
+
+Die Beispiel Analytics GmbH (fiktiv) sucht Unterstützung im ML-Team. Du arbeitest 20 Std./Woche und erhältst 15,50 € pro Stunde. Zwei Tage pro Woche kannst du im Homeoffice arbeiten.
+Du bringst mit: Deutsch (C1), Englisch (B2) und erste Erfahrung mit PyTorch.
+Bewerbungsfrist: 15.01.2027
