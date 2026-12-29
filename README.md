@@ -191,7 +191,7 @@ The script does not upload any API key; add `ANTHROPIC_API_KEY` yourself under S
 ```
 src/jobex/   schema.py (pydantic) · rules.py · ner.py · llm.py · pipeline.py · api.py · cli.py · evaluation.py
 data/        postings_de.txt, postings_en.txt (dev), postings_heldout.txt – synthetic, gold on line 2 of each entry
-demo/        index.html – static demo page      tests/   93 pytest tests      results/  eval output (md + json)
+demo/        index.html – static demo page      tests/   100 pytest tests      results/  eval output (md + json)
 ```
 
 Dev note: `pytest>=9` crashes on CPython 3.10.0 (`NodeId._str_cache`); `pyproject.toml` pins `pytest<9`.
