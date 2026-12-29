@@ -5,11 +5,12 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from . import __version__
+from .guard import DailyBudget, Limits, SlidingWindow, client_ip
 from .ner import NerLocation
 from .pipeline import Extractor
 from .schema import ExtractionResult, ExtractRequest
@@ -21,6 +22,26 @@ app.add_middleware(CORSMiddleware, allow_origins=os.environ.get("JOBEX_CORS", "*
 
 DEMO = next((p for p in (Path(os.environ.get("JOBEX_DEMO", "")), Path(__file__).resolve().parents[2] / "demo" / "index.html",
                          Path("/app/demo/index.html")) if p.is_file()), None)
+
+
+LIMITS = Limits()
+_rate, _llm_ip, _llm_day = SlidingWindow(), SlidingWindow(), DailyBudget()
+
+
+@app.middleware("http")
+async def _guard(request: Request, call_next):
+    if request.method == "POST":
+        ip = client_ip(request.headers, request.client.host if request.client else None, LIMITS.trust_proxy)
+        if not _rate.allow(ip, LIMITS.rate_per_min, 60):
+            return JSONResponse({"detail": "Rate limit exceeded; try again in a minute."}, status_code=429,
+                                headers={"Retry-After": "60"})
+        cl = request.headers.get("content-length")
+        if cl is None:
+            return JSONResponse({"detail": "Content-Length required."}, status_code=411)
+        if not cl.isdigit() or int(cl) > LIMITS.max_body_bytes:
+            return JSONResponse({"detail": f"Request body too large (limit {LIMITS.max_body_bytes} bytes)."}, status_code=413)
+        request.state.ip = ip
+    return await call_next(request)
 
 
 @lru_cache(maxsize=1)
@@ -41,9 +62,24 @@ def health() -> dict:
 
 
 @app.post("/extract", response_model=ExtractionResult)
-def extract(req: ExtractRequest) -> ExtractionResult:
-    # NOTE: if an LLM provider is configured, the posting text is sent to that provider for ambiguous fields.
-    return _extractor(req.use_ner, req.use_llm).extract(req.text, today=req.today)
+def extract(req: ExtractRequest, request: Request) -> ExtractionResult:
+    if len(req.text) > LIMITS.max_chars:
+        raise HTTPException(413, f"Text too long ({len(req.text)} chars; limit {LIMITS.max_chars}).")
+    # The LLM (which costs the server owner money) is used only if: a key is set server-side, it is not switched
+    # off, the client asked for it, and both the per-IP and the global daily budget still have room.
+    use_llm, note = req.use_llm, None
+    if use_llm and _extractor(req.use_ner, True).llm.available:
+        ip = getattr(request.state, "ip", "unknown")
+        if not LIMITS.llm_enabled:
+            use_llm, note = False, "LLM fallback is disabled on this server."
+        elif not _llm_ip.allow(ip, LIMITS.llm_per_ip_hour, 3600):
+            use_llm, note = False, "LLM fallback skipped: per-user hourly limit reached."
+        elif not _llm_day.take(LIMITS.llm_daily_cap):
+            use_llm, note = False, "LLM fallback skipped: server daily budget reached."
+    res = _extractor(req.use_ner, use_llm).extract(req.text, today=req.today)
+    if note:
+        res.meta.warnings.append(note)
+    return res
 
 
 if DEMO:

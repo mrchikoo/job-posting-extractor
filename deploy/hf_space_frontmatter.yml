@@ -1,0 +1,11 @@
+---
+title: jobex - job posting field extractor
+emoji: 🧾
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+license: mit
+short_description: Hybrid rules + NER + optional LLM extraction from DE/EN job postings
+---

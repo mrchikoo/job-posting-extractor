@@ -1,6 +1,6 @@
 # Works as-is on Hugging Face Spaces (Docker SDK, port 7860) and Render (honours $PORT).
 FROM python:3.11-slim
-ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PORT=7860
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PORT=7860 JOBEX_TRUST_PROXY=1
 WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src

@@ -61,7 +61,7 @@ python -m spacy download de_core_news_sm        # optional: without it NER is sk
 
 jobex extract examples/werkstudent_de.txt          # table;  add --json for JSON, --no-ner, --no-llm, --today YYYY-MM-DD
 jobex serve --port 8000                            # API + demo page at http://127.0.0.1:8000/
-pytest                                             # 93 tests
+pytest                                             # 100 tests
 jobex eval --out results                           # reproduce the numbers below
 ```
 
@@ -138,6 +138,39 @@ How to read this honestly:
   run (`jobex eval --with-llm` runs it when a key is present and otherwise prints "NOT RUN"). It is covered by unit tests against a fake
   client (call only for missing/low-confidence fields, evidence verification, garbage rejection, graceful failure), **not** against the
   live API. I make no claim about how much it would improve location recall.
+
+## Hosting (Docker / Hugging Face Space)
+
+```bash
+docker build -t jobex . && docker run --rm -p 7860:7860 jobex     # demo at http://localhost:7860
+```
+
+Built and run locally; `/health`, `/extract`, the demo page and the limits below were checked against the container.
+
+**Public-demo safety.** The only thing that costs money is the optional LLM fallback, so it is gated:
+
+| Guard | Default | Env var |
+|---|---|---|
+| LLM exists only if a key is set **server-side** | no key = LLM off | `ANTHROPIC_API_KEY` |
+| LLM kill switch | on | `JOBEX_LLM=off` |
+| LLM requests per IP per hour | 10 | `JOBEX_LLM_PER_IP_HOUR` |
+| LLM requests per day, all users | 100 | `JOBEX_LLM_DAILY_CAP` |
+| `POST` rate limit per IP per minute | 30 (then HTTP 429) | `JOBEX_RATE_PER_MIN` |
+| Posting length | 20,000 chars (HTTP 413) | `JOBEX_MAX_CHARS` |
+| Request body | 4 x max chars + 2 KB (HTTP 413) | derived |
+
+When an LLM cap is hit the request still succeeds (rules + NER) with a note in `meta.warnings`. Limits are in-memory and
+per process, so they reset on restart and are not shared across replicas. The Docker image sets `JOBEX_TRUST_PROXY=1`
+(uses the last `X-Forwarded-For` entry, as set by the platform proxy); leave it unset when not behind a proxy.
+
+**Deploy to a Hugging Face Space** (creates a private Space by default; prompts before doing anything):
+
+```bash
+scripts/deploy_hf_space.sh <hf-user>/<space-name> [--public]
+```
+
+The Space front-matter lives in `deploy/hf_space_frontmatter.yml` and is prepended to the README at deploy time.
+The script does not upload any API key; add `ANTHROPIC_API_KEY` yourself under Space Settings, or leave it unset.
 
 ## Limitations
 
