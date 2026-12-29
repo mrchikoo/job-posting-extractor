@@ -1,0 +1,183 @@
+# SYNTHETIC EVAL DATA. All postings below are invented (hand-written with an AI assistant) and
+# labelled by the same author. Company names are fictional. They are NOT real job ads.
+# Same format as postings_de.txt. Eval reference date: 2026-11-15.
+
+### en-01 | dev | working-student
+{"role_type":"werkstudent","hours":[20,20],"salary":[14,14,"hour"],"deadline":"2026-12-15","languages":[["English","C1"],["German","B1"]],"location":["Berlin"],"remote_policy":"hybrid"}
+Working Student (f/m/d) Machine Learning – Berlin
+
+Join the ML platform team at Fjordlight Labs. You will work up to 20 hours per week at €14 per hour. We offer a hybrid setup (2 days remote per week). Requirements: English (C1), German (B1) is a plus. Apply by 15 December 2026.
+
+### en-02 | dev | internship,us-date
+{"role_type":"praktikum","hours":[40,40],"salary":[1300,1300,"month"],"deadline":"2027-01-15","languages":[["English",null]],"location":["Munich"],"remote_policy":"onsite"}
+Software Engineering Intern (m/f/d) – Munich
+
+3-month internship, full-time (40 hours per week), EUR 1,300 gross per month. This role is on-site in our Munich office. Fluent English required. Application deadline: January 15, 2027.
+
+### en-03 | dev | fulltime,salary-year,german-trap
+{"role_type":"vollzeit","salary":[60000,75000,"year"],"languages":[["English",null]],"location":["Berlin"],"remote_policy":"remote"}
+Senior Data Engineer
+
+German Aerospace Analytics is hiring a full-time data engineer. Salary: €60,000–75,000 per year. 100% remote within Germany, our HQ is in Berlin. Fluent English; the team documentation is in English.
+
+### en-04 | dev | thesis
+{"role_type":"abschlussarbeit","salary":[500,500,"month"],"languages":[["English","B2"]],"location":["Darmstadt"],"remote_policy":"hybrid"}
+Master's Thesis: Retrieval for Legal Documents
+
+Location: Darmstadt. You will write your thesis with our research group and receive a stipend of €500/month. Hybrid work, in-person weekly meetings. English B2 or higher.
+
+### en-05 | dev | parttime,hours-per-week-slash
+{"role_type":"teilzeit","hours":[25,25],"salary":[16,16,"hour"],"deadline":"2026-12-01","languages":[["German","C1"]],"location":["Hamburg"]}
+Part-time Customer Support Agent (m/f/d)
+
+Hamburg · 25 hrs/week · €16.00/hour. German at C1 level is mandatory. Deadline for applications: 01/12/2026.
+
+### en-06 | dev | apprenticeship
+{"role_type":"ausbildung","salary":[1050,1250,"month"],"languages":[["German","B2"]],"location":["Leipzig"],"remote_policy":"onsite"}
+Apprenticeship: IT Specialist (Systems Integration)
+
+Start 1 September 2027. Apprenticeship pay: €1,050 (year 1) to €1,250 (year 3) per month. Training takes place on site in Leipzig. You need German at B2 level.
+
+### en-07 | dev | freelance
+{"role_type":"freelance","salary":[70,90,"hour"],"languages":[["English","C2"]],"remote_policy":"remote"}
+Freelance Copy Editor (English)
+
+Fully remote, project-based. Rate: €70–90 per hour. Native-level English (C2) required.
+
+### en-08 | dev | working-student,range-hours
+{"role_type":"werkstudent","hours":[15,20],"salary":[13.5,13.5,"hour"],"languages":[["English","B2"]],"location":["Cologne","Köln"],"remote_policy":"hybrid"}
+Working Student – Product Analytics (Cologne)
+
+15–20 hours per week during the semester. Pay: from €13.50 per hour. Hybrid working with 1 office day. English B2.
+
+### en-09 | dev | fulltime,funding-trap
+{"role_type":"vollzeit","salary":[55000,55000,"year"],"deadline":"2026-12-31","location":["Frankfurt"],"remote_policy":"hybrid"}
+Backend Developer
+
+We just raised a €25M Series B and are growing from 50 to 120 people. Full-time position in Frankfurt with a hybrid model. Compensation: €55,000 annually. Please apply no later than 31 December 2026.
+
+### en-10 | dev | internship,end-date-trap
+{"role_type":"praktikum","hours":[30,30],"salary":[1000,1000,"month"],"deadline":"2026-12-10","languages":[["English","B2"]],"location":["Düsseldorf"]}
+Marketing Internship (m/f/d), Düsseldorf
+
+The internship runs until 30 June 2027. 30 hours/week, €1,000 per month. Strong written and spoken English (B2). Applications close on 10 December 2026.
+
+### en-11 | dev | werkstudent,german-language-wording
+{"role_type":"werkstudent","hours":[20,20],"languages":[["German","C1"],["English",null]],"location":["Stuttgart"]}
+Working Student Backend – Stuttgart
+
+20 hours a week. You speak German (C1) and good English. Salary: competitive.
+
+### en-12 | dev | fulltime,salary-month
+{"role_type":"vollzeit","hours":[40,40],"salary":[4200,4800,"month"],"languages":[["English","C1"],["German",null]],"location":["Berlin"],"remote_policy":"hybrid"}
+Product Manager
+
+Full-time (40 hours/week) in Berlin. Gross salary EUR 4,200 – 4,800 per month. Hybrid. English C1 required, German welcome.
+
+### en-13 | dev | intern,not-german-required
+{"role_type":"praktikum","hours":[40,40],"salary":[800,800,"month"],"deadline":"2027-01-31","languages":[["English","C1"]],"location":["Berlin"]}
+Operations Intern
+
+Berlin. Full-time internship, 40 hours per week, €800 monthly. English (C1). No German required. Apply by 31 January 2027.
+
+### en-14 | dev | trainee
+{"role_type":"trainee","hours":[40,40],"salary":[50000,50000,"year"],"deadline":"2026-12-20","languages":[["English","C1"],["German","B2"]]}
+Graduate Trainee Programme – Finance
+
+24 months, full-time (40 hours per week). Starting salary €50,000 p.a. English (C1) and German (B2). Application deadline 20 December 2026.
+
+### en-15 | dev | parttime,remote
+{"role_type":"teilzeit","hours":[20,20],"salary":[30,30,"hour"],"languages":[["English",null]],"remote_policy":"remote"}
+Part-time Data Annotator
+
+This is a part-time role of 20 hours per week at €30/hour. Work fully remotely from anywhere in the EU. Good command of English.
+
+### en-16 | dev | werkstudent,no-year
+{"role_type":"werkstudent","hours":[10,10],"salary":[15,15,"hour"],"deadline":"2027-01-08","languages":[["German","C1"],["English","B2"]],"location":["Heidelberg"]}
+Student Assistant (Working Student) – Heidelberg
+
+10 hours/week at €15/hour. German C1, English B2. Please apply by January 8.
+
+### en-17 | dev | trap-numbers
+{"hours":[40,40],"languages":[["English",null]],"location":["Hannover"],"remote_policy":"onsite"}
+B2B Sales Representative
+
+Our team of 40 people sells SaaS to enterprise clients. Reporting to the C-level, you work 40 hours per week on site in Hannover, with 30 days of holiday. Excellent English skills.
+
+### en-18 | dev | internship
+{"role_type":"praktikum","salary":[1200,1200,"month"],"deadline":"2026-11-30","languages":[["German",null],["English",null]],"location":["Bonn"]}
+Research Internship (Bonn)
+
+Research internship at the Rheinland Institute. Pay: €1,200/month. Good German and English skills. Deadline: 30.11.2026.
+
+### en-19 | dev | thesis,hours
+{"role_type":"abschlussarbeit","hours":[20,20],"languages":[["English","C1"],["German",null]],"location":["Aachen"]}
+Bachelor's Thesis in Computer Vision
+
+Aachen. Roughly 20 hours per week over 6 months. English C1 needed; German is optional.
+
+### en-20 | dev | fulltime,salary-k
+{"salary":[70000,90000,"year"],"languages":[["English",null]],"location":["Hamburg"],"remote_policy":"hybrid"}
+Machine Learning Engineer
+
+Hamburg office with hybrid options. Salary range: €70k–90k per year. You are fluent in English.
+
+### en-21 | dev | minijob
+{"role_type":"minijob","hours":[10,10],"salary":[13.9,13.9,"hour"],"languages":[["English",null]],"location":["Berlin"]}
+Mini-Job: Barista (m/f/d)
+
+Berlin café. About 10 hours per week, €13.90 per hour. Some English needed for international guests.
+
+### en-22 | dev | fulltime,remote-ambiguous
+{"role_type":"vollzeit","hours":[40,40],"salary":[3500,3500,"month"],"languages":[["English","B2"]],"location":["Dresden"],"remote_policy":"onsite"}
+Technical Support Specialist
+
+Dresden. Full-time, 40 hrs/wk. €3,500 gross/month. Remote work is not possible for this position. English at B2.
+
+### en-23 | dev | apprenticeship
+{"role_type":"ausbildung","deadline":"2027-02-28","languages":[["German","B1"]],"location":["Kiel"]}
+Apprenticeship – Warehouse Logistics (Kiel)
+
+German at B1 level. Applications by 28 February 2027.
+
+### en-24 | dev | working-student,hours-week-slash
+{"role_type":"werkstudent","hours":[20,20],"salary":[14.5,14.5,"hour"],"languages":[["English","C1"]],"location":["Berlin"],"remote_policy":"remote"}
+Working Student, Growth (Remote)
+
+20 hours/week. €14.50/hr. 100% remote. English (C1). Base: Berlin.
+
+### en-25 | dev | none
+{"role_type":"vollzeit","location":["Nürnberg"]}
+Warehouse Manager (full-time)
+
+We are looking for an experienced warehouse manager for our site in Nürnberg. Please send your application documents by email.
+
+### en-26 | dev | internship,remote
+{"role_type":"praktikum","hours":[20,25],"deadline":"2026-12-05","languages":[["English","B2"]],"remote_policy":"remote"}
+UX Research Internship (remote)
+
+20-25 hours per week. English B2. Fully remote. Closing date: 5 December 2026.
+
+### en-27 | dev | working-student
+{"role_type":"werkstudent","hours":[20,20],"salary":[15,15,"hour"],"deadline":"2026-12-18","languages":[["English","C1"],["German","B2"]],"location":["Munich"],"remote_policy":"hybrid"}
+Working Student Data Analytics – Munich
+
+20 hours per week, €15 per hour. Hybrid (3 days on-site). English C1, German B2. Apply by 18 December 2026.
+
+### en-28 | dev | internship,trap
+{"role_type":"praktikum","hours":[40,40],"salary":[1500,1500,"month"],"deadline":"2027-01-20","languages":[["English",null]],"location":["Hamburg"]}
+Product Design Intern
+
+Hamburg. Full-time (40 hours/week), €1,500 per month. We raised €10M this year and have 200 employees. Fluent English. Deadline: 20 January 2027.
+
+### en-29 | dev | fulltime
+{"role_type":"vollzeit","hours":[40,40],"salary":[52000,62000,"year"],"languages":[["English","C1"],["German",null]],"location":["Cologne","Köln"],"remote_policy":"hybrid"}
+Frontend Developer
+
+Full-time, 40 hours/week, in Cologne. €52,000–62,000 gross per year. Hybrid. English C1; German is a nice to have.
+
+### en-30 | dev | parttime
+{"role_type":"teilzeit","hours":[20,20],"salary":[2000,2000,"month"],"deadline":"2026-12-22","languages":[["German","B2"]],"location":["Essen"],"remote_policy":"onsite"}
+Part-time Accountant
+
+Essen. 20 hours per week, €2,000 per month. On site only. German B2. Deadline 22 December 2026.

@@ -1,0 +1,252 @@
+# SYNTHETIC EVAL DATA. All postings below are invented (hand-written with an AI assistant) and
+# labelled by the same author. Company names are fictional. They are NOT real job ads.
+# Format: "### id | split | tags", then one line of gold JSON, then the posting text.
+# Gold keys (omitted = field not stated in text): role_type, hours [min,max], salary [min,max,period],
+# deadline (ISO), languages [[lang, cefr|null]], location [acceptable cities], remote_policy.
+# Eval reference date (for deadlines without a year): 2026-11-15.
+
+### de-01 | dev | werkstudent,no-year-deadline
+{"role_type":"werkstudent","hours":[20,20],"salary":[13.5,13.5,"hour"],"deadline":"2026-12-15","languages":[["German","C1"],["English","B2"]],"location":["München"],"remote_policy":"hybrid"}
+Werkstudent (m/w/d) Softwareentwicklung – München
+
+Die Nordlicht Software GmbH sucht Verstärkung für das Backend-Team.
+
+Das bieten wir: 20 Std./Woche, flexible Zeiteinteilung rund um deine Vorlesungen, 13,50 € pro Stunde und 2 Tage Homeoffice pro Woche.
+Das bringst du mit: Deutsch (C1), Englisch (B2), erste Erfahrung mit Python.
+
+Bewerbungsfrist: 15.12.
+
+### de-02 | dev | praktikum,start-date-trap
+{"role_type":"praktikum","hours":[40,40],"salary":[1200,1200,"month"],"deadline":"2026-11-30","languages":[["German",null],["English",null]],"location":["Hamburg"]}
+Praktikum Marketing (m/w/d) in Hamburg
+
+Für unser Team bei Elbwerk Media suchen wir Praktikanten für 3–6 Monate. Du arbeitest in Vollzeit (40 Stunden pro Woche) mit und erhältst eine Vergütung von 1.200 € brutto monatlich.
+Anforderungen: Deutsch fließend in Wort und Schrift, gute Englischkenntnisse.
+Startdatum ab 01.02.2027. Bewerbungsfrist: 30. November 2026.
+
+### de-03 | dev | ausbildung,multi-salary,38.5h
+{"role_type":"ausbildung","hours":[38.5,38.5],"salary":[1100,1350,"month"],"deadline":"2027-01-31","languages":[["German","B2"]],"location":["Stuttgart"],"remote_policy":"onsite"}
+Ausbildung zum Fachinformatiker für Anwendungsentwicklung (m/w/d) 2027
+
+Schwabenbyte AG, Stuttgart
+Ausbildungsvergütung: 1. Lehrjahr 1.100 €, 2. Lehrjahr 1.200 €, 3. Lehrjahr 1.350 € brutto im Monat. Es gilt die 38,5-Stunden-Woche. Die Ausbildung findet vor Ort in Stuttgart statt.
+Voraussetzung: Deutsch auf Niveau B2 und mindestens mittlerer Schulabschluss.
+Bewerbungen bis spätestens 31.01.2027 an karriere@schwabenbyte.example
+
+### de-04 | dev | vollzeit,salary-year,no-deadline
+{"role_type":"vollzeit","hours":[40,40],"salary":[55000,65000,"year"],"languages":[["German","C1"],["English","C1"]],"location":["Berlin"],"remote_policy":"remote"}
+Data Analyst (m/w/d)
+
+Standort: Berlin (Büro in Kreuzberg)
+Vollzeit, 40 Std./Woche. Gehalt: 55.000 – 65.000 € brutto p.a. Du kannst zu 100 % remote arbeiten.
+Wir erwarten Deutsch C1 und Englisch C1, SQL und Erfahrung mit BI-Tools.
+Bewerbungen werden laufend geprüft.
+
+### de-05 | dev | werkstudent,hyphen-languages,semester-break-hours
+{"role_type":"werkstudent","hours":[20,20],"salary":[14,14,"hour"],"languages":[["German",null],["English",null]],"location":["Frankfurt"]}
+Werkstudent Controlling (m/w/d) – Frankfurt am Main
+
+Du unterstützt unser Controlling-Team bei Monatsabschlüssen und Reportings. Arbeitszeit: bis zu 20 Stunden pro Woche (in der vorlesungsfreien Zeit bis zu 40 Stunden). Vergütung: 14 € / Std.
+Wir wünschen uns sehr gute Deutsch- und Englischkenntnisse sowie sicheren Umgang mit Excel.
+
+### de-06 | dev | abschlussarbeit,preferred-language
+{"role_type":"abschlussarbeit","salary":[600,600,"month"],"languages":[["English","C1"],["German",null]],"location":["Nürnberg"],"remote_policy":"hybrid"}
+Master-/Bachelorarbeit im Bereich NLP (m/w/d)
+
+Forschungsabteilung Sprachtechnologie, Nürnberg
+Du schreibst deine Abschlussarbeit bei uns und erhältst eine Vergütung von 600 € pro Monat. Die Arbeit kann größtenteils im Homeoffice erfolgen, Abstimmungen finden regelmäßig vor Ort statt.
+Englisch auf Niveau C1 wird vorausgesetzt, Deutschkenntnisse sind von Vorteil.
+
+### de-07 | dev | minijob
+{"role_type":"minijob","hours":[10,10],"salary":[13.9,13.9,"hour"],"languages":[["German",null]],"location":["Köln"]}
+Aushilfe (Minijob) Kaffeebar – Köln-Ehrenfeld
+
+Wir suchen freundliche Aushilfen für unsere Kaffeebar in Köln. Minijob mit ca. 10 Stunden pro Woche, 13,90 € pro Stunde. Gute Deutschkenntnisse sind erforderlich. Komm einfach vorbei oder schreib uns!
+
+### de-08 | dev | dual-studium,salary-range
+{"role_type":"dual_studium","salary":[1350,1550,"month"],"deadline":"2027-02-28","languages":[["German",null],["English",null]],"location":["Mannheim"]}
+Duales Studium BWL – Digital Business (B.A.) in Mannheim
+
+Studienbeginn: 01.10.2027. Vergütung: 1.350 € – 1.550 € monatlich. Wir erwarten Abitur oder Fachhochschulreife sowie gute Deutsch- und Englischkenntnisse.
+Die Bewerbungsfrist endet am 28.02.2027.
+
+### de-09 | dev | vollzeit,experience-trap,hybrid-days
+{"role_type":"vollzeit","hours":[38,38],"languages":[["German",null],["English",null]],"location":["Düsseldorf"],"remote_policy":"hybrid"}
+Junior Account Manager (m/w/d)
+
+Rheinwerk Consulting GmbH, Düsseldorf
+Du hast erste Praxiserfahrung, z. B. durch Praktika oder als Werkstudent, und möchtest jetzt Vollzeit durchstarten? Wochenarbeitszeit: 38 Stunden. Bis zu 3 Tage mobiles Arbeiten pro Woche. Gehalt nach Vereinbarung.
+Profil: verhandlungssicheres Deutsch und gutes Englisch.
+
+### de-10 | dev | werkstudent,remote,range-hours,ab-salary
+{"role_type":"werkstudent","hours":[12,16],"salary":[15,15,"hour"],"deadline":"2026-12-10","languages":[["German","B2"],["English",null]],"location":["Leipzig"],"remote_policy":"remote"}
+Werkstudent Data Science (m/w/d), Leipzig
+
+12 bis 16 Wochenstunden, ab 15,00 € pro Stunde. Arbeite vollständig remote, gelegentliche Teamtreffen finden in Leipzig statt.
+Sprachen: Deutsch (B2), Englisch (fließend).
+Bewerbung bis zum 10. Dezember 2026.
+
+### de-11 | dev | praktikum,perks-trap
+{"role_type":"praktikum","hours":[35,35],"salary":[1400,1400,"month"],"deadline":"2027-01-15","languages":[["English","B2"]],"location":["München"]}
+Pflichtpraktikum Software Engineering (m/w/d) – München
+
+Dauer: 6 Monate im Rahmen deines Studiums, 35 Std./Woche, 1.400 € brutto. Wir bieten 30 Tage Urlaub für Festangestellte, ein Team von 120 Kolleginnen und Kollegen und Obstkorb.
+Arbeitssprache: Englisch (B2).
+Deadline: 15.01.2027
+
+### de-12 | dev | teilzeit,vollzeit-salary-trap
+{"role_type":"teilzeit","hours":[20,25],"salary":[2100,2100,"month"],"deadline":"2026-12-05","languages":[["German","C2"]],"location":["Dresden"]}
+Büroassistenz (m/w/d) in Teilzeit – Dresden
+
+Teilzeit mit 20–25 Std./Woche. Das Gehalt beträgt 2.100 € brutto monatlich bei Vollzeit und wird entsprechend angepasst. Du sprichst Deutsch auf Muttersprachniveau (C2).
+Bewerbungsschluss ist der 05.12.2026.
+
+### de-13 | dev | trainee
+{"role_type":"trainee","hours":[40,40],"salary":[52000,52000,"year"],"deadline":"2026-12-31","languages":[["English","C1"],["German","C1"]],"location":["Hannover"],"remote_policy":"hybrid"}
+Trainee-Programm Finance (m/w/d), Hannover
+
+18 Monate, Vollzeit (40 Std./Woche). Einstiegsgehalt: 52.000 € Jahresgehalt. Hybrides Arbeitsmodell. Englisch (C1) und Deutsch (C1) sind Pflicht.
+Die Bewerbungsfrist endet am 31.12.2026.
+
+### de-14 | dev | freelance,day-rate,remote
+{"role_type":"freelance","salary":[450,550,"day"],"languages":[["German",null]],"remote_policy":"remote"}
+Technical Writer (Freiberufler, m/w/d)
+
+Freie Mitarbeit auf Projektbasis, Tagessatz 450–550 €. Du arbeitest komplett remote. Deutsch (Muttersprache) ist Voraussetzung. Start sofort möglich.
+
+### de-15 | dev | werkstudent,negated-language
+{"role_type":"werkstudent","hours":[20,20],"salary":[14.2,14.2,"hour"],"languages":[["English","C1"],["Spanish",null],["Italian",null]],"location":["Berlin"],"remote_policy":"onsite"}
+Werkstudent Kundenservice (m/w/d), Berlin
+
+Du betreust unsere internationalen Kunden. 20 Stunden pro Woche, 14,20 Euro je Stunde. Präsenzstelle am Standort Berlin-Mitte.
+Englisch C1 ist zwingend. Spanisch oder Italienisch sind von Vorteil. Deutschkenntnisse sind nicht erforderlich.
+
+### de-16 | dev | werkstudent,contract-end-trap
+{"role_type":"werkstudent","hours":[16,16],"salary":[14.5,14.5,"hour"],"deadline":"2026-11-20","location":["Hamburg"]}
+Werkstudent (m/w/d) Eventorganisation, Hamburg
+
+Die Stelle ist befristet bis zum 31.03.2027. Wochenarbeitszeit: 16 Stunden, Vergütung 14,50 €/Std. An Veranstaltungstagen arbeitest du auch mal 8 Stunden pro Tag. Bewerbungen richte bitte bis zum 20.11. an uns.
+
+### de-17 | dev | werkstudent,company-name-trap
+{"role_type":"werkstudent","hours":[20,20],"deadline":"2026-12-06","languages":[["German","C1"],["English",null]],"location":["Frankfurt"]}
+Werkstudent Marketing (m/w/d)
+
+Die Deutsche Handelsbank AG in Frankfurt am Main sucht ab sofort Unterstützung im Marketing. Ca. 20 Stunden wöchentlich. Vergütung nach Absprache.
+Sehr gute Deutschkenntnisse (mind. C1) sind erforderlich, Englisch ist von Vorteil.
+Wir freuen uns auf deine Bewerbung bis 06.12.2026.
+
+### de-18 | dev | praktikum,no-homeoffice,no-year
+{"role_type":"praktikum","hours":[30,30],"salary":[650,650,"month"],"deadline":"2027-01-15","languages":[["English","B2"]],"location":["Ulm"],"remote_policy":"onsite"}
+Praktikum Personalwesen (m/w/d) – Ulm
+
+6 Monate, 30 Stunden pro Woche, Vergütung: 650 EUR / Monat. Homeoffice ist leider nicht möglich. Gute Englischkenntnisse (B2) erwünscht.
+Bewerbungen bitte bis 15. Januar.
+
+### de-19 | dev | ausbildung,multi-salary
+{"role_type":"ausbildung","hours":[39,39],"salary":[1050,1250,"month"],"deadline":"2026-11-30","languages":[["German",null]],"location":["Bremen"]}
+Ausbildung Kaufmann/-frau für Büromanagement (m/w/d) in Bremen
+
+3 Jahre Ausbildungszeit. Vergütung: 1. Jahr 1.050 €, 2. Jahr 1.150 €, 3. Jahr 1.250 €. Wöchentliche Arbeitszeit: 39 Stunden. Du beherrschst Deutsch in Wort und Schrift.
+Bewerbungsfrist: 30.11.2026
+
+### de-20 | dev | vollzeit-oder-teilzeit
+{"role_type":"vollzeit","hours":[39,39],"salary":[3300,3900,"month"],"languages":[["German","B2"]],"location":["Kassel"]}
+Pflegefachkraft (m/w/d) in Voll- oder Teilzeit
+
+Klinikum Kassel Nord. 39 Stunden/Woche bei Vollzeit, Teilzeit nach Absprache. Vergütung nach TVöD-P: 3.300 – 3.900 € brutto/Monat. Deutsch B2 ist Pflicht.
+
+### de-21 | dev | werkstudent,range-salary
+{"role_type":"werkstudent","hours":[10,12],"salary":[13,15,"hour"],"languages":[["German","B2"],["English","B2"]],"location":["Karlsruhe"],"remote_policy":"hybrid"}
+Werkstudent IT-Support (m/w/d) – Karlsruhe
+
+10 bis 12 Std./Wo., 13 – 15 €/Std. je nach Erfahrung. Anteil Homeoffice nach Absprache. Deutsch und Englisch jeweils mindestens B2.
+
+### de-22 | dev | praktikum-oder-werkstudent
+{"role_type":"praktikum","hours":[20,20],"salary":[1000,1000,"month"],"deadline":"2026-12-31","location":["Berlin"]}
+Praktikant oder Werkstudent (m/w/d) Produktmanagement – Berlin
+
+Wir bieten 1.000 € brutto/Monat bei 20 Wochenstunden. Bewerbungsfrist: 31.12.2026.
+
+### de-23 | dev | vollzeit,remote-first,language-not-required
+{"role_type":"vollzeit","hours":[40,40],"salary":[65000,80000,"year"],"languages":[["English","C1"]],"location":["Münster"],"remote_policy":"remote"}
+Softwareentwickler Python (m/w/d)
+
+Wir sind ein Remote-first-Unternehmen mit Sitz in Münster. Vollzeit (40 Std.), 65.000 bis 80.000 EUR Jahresgehalt. Englisch C1 ist Voraussetzung, Deutsch nicht erforderlich. Bis zu 4 Wochen im Jahr kannst du von überall arbeiten.
+
+### de-24 | dev | minijob,per-day-trap
+{"role_type":"minijob","salary":[13.9,13.9,"hour"],"languages":[["German","A2"]],"location":["Duisburg"],"remote_policy":"onsite"}
+Lagerhelfer (Minijob) in Duisburg
+
+Schichtarbeit, ein Arbeitstag dauert 8 Stunden pro Tag. Stundenlohn: 13,90 € / Stunde. Grundkenntnisse in Deutsch (A2) reichen aus. Die Tätigkeit findet ausschließlich vor Ort im Lager statt.
+
+### de-25 | dev | werkstudent,k-notation
+{"role_type":"werkstudent","hours":[20,20],"deadline":"2027-01-10","languages":[["German","C1"]],"location":["Wiesbaden"]}
+Werkstudent Recht (m/w/d), Wiesbaden
+
+Du unterstützt die Rechtsabteilung (20 Std./Woche). Deutsch C1 oder besser. Wir geben dir Einblick in Vertragsrecht und Compliance. Bewerbungsschluss: 10.01.2027.
+
+### de-26 | dev | vollzeit,funding-trap
+{"role_type":"vollzeit","salary":[48000,56000,"year"],"languages":[["English",null]],"location":["Berlin"],"remote_policy":"hybrid"}
+Backend Engineer (m/w/d) – Berlin
+
+Wir haben gerade eine Finanzierungsrunde über 30 Mio. € abgeschlossen und wachsen von 40 auf 80 Mitarbeitende. Jahresgehalt: 48.000 – 56.000 € brutto, Vollzeit. Hybrid, 2 Tage im Büro. Du sprichst fließend Englisch.
+
+### de-27 | dev | praktikum,gold-no-salary
+{"role_type":"praktikum","hours":[40,40],"deadline":"2026-12-01","languages":[["German","B2"]],"location":["Heidelberg"]}
+Praktikum Biotechnologie (m/w/d) – Heidelberg
+
+Laborpraktikum über 4 Monate in Vollzeit mit 40 Stunden pro Woche. Die Vergütung erfolgt nach Haustarif. Du benötigst Deutsch auf B2-Niveau. Einsendeschluss: 01.12.2026.
+
+### de-28 | dev | ausbildung
+{"role_type":"ausbildung","salary":[1000,1000,"month"],"languages":[["German",null]],"location":["Rostock"]}
+Ausbildung Koch/Köchin (m/w/d), Rostock
+
+Hotel Seeblick. 1.000 € brutto im Monat im ersten Lehrjahr. Gute Deutschkenntnisse. Starte bei uns am 01.08.2027.
+
+### de-29 | dev | werkstudent,onsite,date-format
+{"role_type":"werkstudent","hours":[15,20],"salary":[13.75,13.75,"hour"],"deadline":"2027-02-14","languages":[["English","B2"]],"location":["Aachen"],"remote_policy":"onsite"}
+Werkstudent (m/w/d) Labor-IT, Aachen
+
+Zwischen 15 und 20 Stunden pro Woche, 13,75 €/Std., ausschließlich Präsenz vor Ort. Englisch (B2) im technischen Kontext. Bewerbe dich bis zum 14. Februar 2027.
+
+### de-30 | dev | vollzeit,no-info
+{"role_type":"vollzeit","location":["Bochum"]}
+Mitarbeiter Buchhaltung (m/w/d) in Vollzeit
+
+Für unser Büro in Bochum suchen wir Verstärkung in der Finanzbuchhaltung. Sie bearbeiten Kreditoren und unterstützen beim Jahresabschluss. Wir freuen uns auf Ihre Bewerbung.
+
+### de-31 | dev | werkstudent
+{"role_type":"werkstudent","hours":[20,20],"salary":[13.9,13.9,"hour"],"deadline":"2026-12-20","languages":[["German","C1"],["English","B2"]],"location":["Stuttgart"],"remote_policy":"hybrid"}
+Werkstudent (m/w/d) Qualitätssicherung – Stuttgart
+
+Du testest unsere Webanwendungen. Arbeitszeit: 20 Stunden pro Woche, 13,90 € pro Stunde. Hybrid: 3 Tage im Büro, 2 Tage im Homeoffice. Du sprichst Deutsch (C1) und Englisch (B2). Bewerbungsfrist: 20.12.2026
+
+### de-32 | dev | praktikum,period-missing
+{"role_type":"praktikum","hours":[40,40],"salary":[1100,1100,"month"],"deadline":"2027-01-31","languages":[["German",null],["English",null]],"location":["Dortmund"]}
+Praktikum Einkauf (m/w/d) | Dortmund
+
+Vollzeitpraktikum (40 Stunden pro Woche) über 3 Monate. Wir zahlen 1.100 € brutto monatlich. Voraussetzung: gute Deutsch- und Englischkenntnisse. Bewerbungen bis zum 31. Januar 2027.
+
+### de-33 | dev | ausbildung,dual
+{"role_type":"dual_studium","salary":[1250,1450,"month"],"deadline":"2026-12-15","languages":[["German","B2"]],"location":["Darmstadt"]}
+Duales Studium Wirtschaftsinformatik (B.Sc.) – Darmstadt
+
+Vergütung: 1.250 – 1.450 € monatlich. Voraussetzung ist Deutsch auf Niveau B2. Bewerbungsfrist: 15. Dezember 2026.
+
+### de-34 | dev | vollzeit,remote
+{"role_type":"vollzeit","hours":[40,40],"salary":[60000,72000,"year"],"languages":[["German","C1"],["English","B2"]],"location":["Hamburg"],"remote_policy":"hybrid"}
+Senior Sachbearbeiter Versicherung (m/w/d)
+
+Standort: Hamburg. Vollzeit (40 Std./Woche), 60.000 – 72.000 € p.a. Hybrides Arbeiten mit zwei Präsenztagen. Deutsch C1, Englisch B2.
+
+### de-35 | dev | minijob,teilzeit
+{"role_type":"minijob","hours":[8,8],"salary":[14,14,"hour"],"location":["Freiburg"]}
+Minijob Verkauf (m/w/d) Freiburg
+
+Wir suchen Verstärkung für Samstage: 8 Stunden pro Woche, 14 € je Stunde. Du arbeitest im Ladengeschäft.
+
+### de-36 | dev | werkstudent,german-ambiguous
+{"role_type":"werkstudent","hours":[20,20],"salary":[14,14,"hour"],"deadline":"2026-12-12","languages":[["German",null],["English",null]],"location":["Potsdam"],"remote_policy":"remote"}
+Werkstudent Content (m/w/d) – Potsdam
+
+Remote möglich, 100 % im Homeoffice. 20 Std./Woche, 14,00 €/Std. Anforderungen: Deutsch und Englisch fließend. Bewerbungsfrist: 12.12.2026.
