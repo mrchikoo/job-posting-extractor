@@ -90,7 +90,7 @@ Because author and labeller are the same, labelling bias is not measured.
 
 * `dev` (66 postings): written **before** the rules and used to develop them. Treat these numbers as training-set numbers.
 * `heldout` (24 postings, messier style): written after I froze the rules in git commit `592f91f`. I ran it once and kept the output
-  (`results/heldout_frozen_rules_592f91f/`). It exposed 6 generic bugs, which I then fixed (and `jobex` is evaluated again below), so
+  (`results/heldout_frozen_rules_592f91f/`). It exposed several generic bugs (currency/number tokenisation, negation scope, deadline cue wording, NER span trimming), which I then fixed (and `jobex` is evaluated again below), so
   **the post-fix heldout numbers are no longer clean held-out numbers**; the "frozen" column is the honest estimate.
 
 **Metrics.** Strict per-field scoring: a prediction is a TP only if it equals the gold value (hours: min and max; salary: min, max and
