@@ -184,7 +184,7 @@ The script does not upload any API key; add `ANTHROPIC_API_KEY` yourself under S
 * Remote policy needs explicit wording; "Remote möglich" gets low confidence, "Homeoffice" alone is read as `hybrid`.
 * The stock German NER model is used as is (small model, weaker on English text). A fine-tuned German BERT/NER on labelled postings is the obvious next step but needs real labelled data, which I did not want to fabricate.
 * Offsets are code-point offsets of the input after a length-preserving whitespace normalisation (`\xa0` → space); the demo handles this for emoji.
-* The Dockerfile has not been built in this environment (Docker daemon was not running); the API and CLI were run locally.
+* The Dockerfile was built and run locally (health, extract, demo, rate/size limits checked) but the image has not been deployed anywhere. The LLM fallback has never been run against the live Anthropic API.
 
 ## Layout
 
